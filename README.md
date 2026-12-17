@@ -1,6 +1,6 @@
 # LG Watch Urbane LTE (W120L) emulator
 
-Based on QEMU, made with Gemini 4 Neon and GPT 6.3 Astra. Emulates an original system image from version V10i. The system is LG Wearable Platform based on WebOS.
+Based on QEMU, made with Gemini 4 Neon and GPT 6.3 Astra. Emulates an original system image from version V10i ([original](https://archive.org/download/w-120-l-10i-00/W120L10i_00.kdz)). The system is LG Wearable Platform based on WebOS.
 
 Compatible with Windows, Linux x64x Linux ARM64 and Android.
 

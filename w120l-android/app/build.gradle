@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application' version '8.13.2'
+    id 'org.jetbrains.kotlin.android' version '2.2.21'
+}
+def signingPath = providers.environmentVariable("W120L_SIGNING_PROPERTIES").orNull
+def releaseProps = new Properties()
+if (signingPath) {
+    file(signingPath).withInputStream { releaseProps.load(it) }
+}
+android {
+    if (signingPath) {
+        signingConfigs {
+            release {
+                def location = new File(releaseProps.getProperty("storeFile"))
+                storeFile = location.absolute ? location : new File(file(signingPath).parentFile, location.path)
+                storePassword = releaseProps.getProperty("storePassword")
+                keyAlias = releaseProps.getProperty("keyAlias")
+                keyPassword = releaseProps.getProperty("keyPassword")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            debuggable false
+            if (signingPath) signingConfig signingConfigs.release
+        }
+    }
+    namespace 'app.w120l.emu'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.w120l.emu'
+        minSdk 31
+        targetSdk 35
+        versionCode 3
+        versionName '1.2'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    androidResources { noCompress += ['gz','zip'] }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += ['**/*.so']
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+kotlin { jvmToolchain(17) }
+

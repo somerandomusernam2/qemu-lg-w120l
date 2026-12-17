@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">LG W120L emulator</string>
+    <color name="watch_bg">@android:color/system_accent1_600</color>
+</resources>
